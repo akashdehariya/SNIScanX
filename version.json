@@ -1,0 +1,16 @@
+{
+  "name": "SNIScanX",
+  "version": "2.0.0",
+  "author": "Akash Dehariya",
+  "summary": "Initial v2.0.0 mega-release with async SNI/Subdomain/Response scanner & auto-updater",
+  "website": "https://akashdehariya.github.io/Akash-Dehariya/",
+  "telegram": "https://t.me/Starrrr_Link",
+  "changelog": [
+    "Ultra-fast pure-Python asyncio Host & Response Scanner (Direct, DirectNon302, SNI, SSL+HTTP, WS Upgrade 101, Custom Payload)",
+    "Dedicated SNI Finder & TLS Inspector with CDN/Edge fingerprinting (Cloudflare, Akamai, Fastly, CloudFront & more)",
+    "6-source Passive Subdomain Finder + Active Async DNS Brute-Force with Wildcard detection",
+    "Port Scanner (banner grab + presets), Reverse IP, CIDR Calculator/Expander, IP/ASN Lookup & Latency Benchmark",
+    "Complete File Toolkit (Deduplicate, Clean, Merge, Split, Filter/Regex, Diff, Extract, TXT/CSV/JSON Export)",
+    "Built-in GitHub Self-Updater & 1-command Termux installer"
+  ]
+}
