@@ -1,16 +1,17 @@
 {
   "name": "SNIScanX",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "author": "Akash Dehariya",
-  "summary": "Initial v2.0.0 mega-release with async SNI/Subdomain/Response scanner & auto-updater",
+  "summary": "Supreme Edition v3.0.0: Colorful mosaic banner + 11-source Subdomain, H2 Detector, Cloud Subdomain, 33 Payload Tester, Proxy Relay, Diagnostic Lab, Multiplier Hosts & Browse & Scan!",
   "website": "https://akashdehariya.github.io/Akash-Dehariya/",
   "telegram": "https://t.me/Starrrr_Link",
   "changelog": [
-    "Ultra-fast pure-Python asyncio Host & Response Scanner (Direct, DirectNon302, SNI, SSL+HTTP, WS Upgrade 101, Custom Payload)",
-    "Dedicated SNI Finder & TLS Inspector with CDN/Edge fingerprinting (Cloudflare, Akamai, Fastly, CloudFront & more)",
-    "6-source Passive Subdomain Finder + Active Async DNS Brute-Force with Wildcard detection",
-    "Port Scanner (banner grab + presets), Reverse IP, CIDR Calculator/Expander, IP/ASN Lookup & Latency Benchmark",
-    "Complete File Toolkit (Deduplicate, Clean, Merge, Split, Filter/Regex, Diff, Extract, TXT/CSV/JSON Export)",
-    "Built-in GitHub Self-Updater & 1-command Termux installer"
+    "Colorful 3D mosaic block banner + rainbow divider + sleek Termux mobile menu",
+    "Added Single Host deep probe, Browse & Scan (.txt file browser), and 10-site Quick Test",
+    "Upgraded Subdomain Enum from 6 -> 11 concurrent sources (+ CertSpotter, URLScan, Wayback CDX, Subdomain Center, Active Brute)",
+    "Added Cloud Subdomain Discovery (CDN-only filter: Cloudflare, CloudFront, Fastly, Akamai, Azure, BunnyCDN, Vercel, Netlify)",
+    "Added H2 Detector (bulk HTTP/2 ALPN negotiation scanner)",
+    "Added 33-template HTTP/WS/CDN Payload Tester & Diagnostic Lab",
+    "Added Proxy Relay Detector, SSL Cert SAN Sniffer (Reverse IP), Multiplier Hosts, and Domain Extractor"
   ]
 }

@@ -10,7 +10,7 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 echo -e "${CYAN}"
 echo "  ╔══════════════════════════════════════════════╗"
-echo "  ║         SNIScanX v2.0.0 Installer            ║"
+echo "  ║     SNIScanX v3.0.0 SUPREME EDITION          ║"
 echo "  ║     by Akash Dehariya • Zero-Bloat Setup     ║"
 echo "  ╚══════════════════════════════════════════════╝"
 echo -e "${RESET}"

@@ -1,12 +1,13 @@
-"""Global configuration, branding, presets, and paths for SNIScanX."""
+"""Global configuration, branding, presets, and paths for SNIScanX v3.0.0."""
 
 import json
 import os
 from pathlib import Path
 
 APP_NAME = "SNIScanX"
-APP_TAGLINE = "Ultra-Fast Async SNI • Subdomain • Response Toolkit"
-VERSION = "2.0.0"
+APP_EDITION = "SUPREME EDITION"
+APP_TAGLINE = "Fast Async Scanning  ◆  CDN/WAF Analysis  ◆  SNI & H2 Discovery"
+VERSION = "3.0.0"
 AUTHOR = "Akash Dehariya"
 
 # Official links
@@ -42,13 +43,37 @@ DEFAULT_SETTINGS = {
     "follow_redirects": False,
     "dns_servers": ["1.1.1.1", "8.8.8.8", "9.9.9.9"],
     "auto_check_update": True,
-    "wake_lock_hint": True,
+    "rainbow_banner": True,
+}
+
+# Popular hosts for Quick Test [03]
+QUICK_TEST_HOSTS = [
+    "www.cloudflare.com",
+    "1.1.1.1",
+    "www.google.com",
+    "www.youtube.com",
+    "github.com",
+    "www.fastly.com",
+    "www.akamai.com",
+    "aws.amazon.com",
+    "www.wikipedia.org",
+    "example.com",
+]
+
+# Well-known public CDN CIDR ranges for CIDR Scan presets [04]
+CDN_CIDR_PRESETS = {
+    "cf1": ("Cloudflare Sample 1", "104.16.132.0/24"),
+    "cf2": ("Cloudflare Sample 2", "104.16.133.0/24"),
+    "cf3": ("Cloudflare Sample 3", "172.64.144.0/24"),
+    "cf4": ("Cloudflare DNS", "1.1.1.0/28"),
+    "google": ("Google DNS", "8.8.8.0/28"),
+    "quad9": ("Quad9 DNS", "9.9.9.0/28"),
 }
 
 # Common port presets
 PORT_PRESETS = {
     "web": [80, 443],
-    "proxy": [80, 443, 8080, 8443, 3128, 8000, 8888],
+    "proxy": [80, 443, 8080, 8443, 3128, 8000, 8888, 1080],
     "cf": [
         80, 443, 2052, 2053, 2082, 2083, 2086, 2087, 2095, 2096, 8080, 8443, 8880
     ],
@@ -66,16 +91,19 @@ PORT_PRESETS = {
 
 # Known CDN / edge response header & server signatures
 CDN_SIGNATURES = {
-    "Cloudflare": ("cloudflare", "cf-ray", "cf-cache-status"),
+    "Cloudflare": ("cloudflare", "cf-ray", "cf-cache-status", "cf-mitigated"),
     "CloudFront": ("cloudfront", "x-amz-cf-id", "x-amz-cf-pop"),
     "Fastly": ("fastly", "x-served-by", "x-fastly-request-id"),
-    "Akamai": ("akamai", "x-akamai-", "akamaighost"),
-    "Google/GWS": ("gws", "esf", "sffe", "x-goog-"),
+    "Akamai": ("akamai", "x-akamai-", "akamaighost", "akamai-grn"),
+    "Google/GWS": ("gws", "esf", "sffe", "x-goog-", "google"),
+    "Azure": ("azure", "x-azure-ref", "x-msedge-ref", "windows.net"),
     "Imperva": ("incapsula", "x-cdn: imperva", "x-iinfo"),
-    "BunnyCDN": ("bunnycdn", "cdn-pullzone"),
+    "BunnyCDN": ("bunnycdn", "cdn-pullzone", "cdn-requestid"),
     "StackPath": ("stackpath", "netdna"),
     "Vercel": ("vercel", "x-vercel-id"),
     "Netlify": ("netlify", "x-nf-request-id"),
+    "Sucuri": ("sucuri", "x-sucuri-id"),
+    "Varnish": ("varnish", "x-varnish"),
     "LiteSpeed": ("litespeed",),
     "Nginx": ("nginx",),
     "Apache": ("apache",),

@@ -141,6 +141,95 @@ def _src_threatminer(domain: str, timeout: float) -> Tuple[str, List[str]]:
     return "threatminer", out
 
 
+def _src_certspotter(domain: str, timeout: float) -> Tuple[str, List[str]]:
+    out: List[str] = []
+    try:
+        body = _http_get(
+            f"https://api.certspotter.com/v1/issuances?domain={urllib.parse.quote(domain)}&include_subdomains=true&expand=dns_names",
+            timeout,
+        )
+        data = json.loads(body)
+        if isinstance(data, list):
+            for entry in data:
+                for dns_name in entry.get("dns_names", []) or []:
+                    c = _clean_sub(str(dns_name), domain)
+                    if c:
+                        out.append(c)
+    except Exception:
+        pass
+    return "certspotter", out
+
+
+def _src_urlscan(domain: str, timeout: float) -> Tuple[str, List[str]]:
+    out: List[str] = []
+    try:
+        body = _http_get(
+            f"https://urlscan.io/api/v1/search/?q=domain:{urllib.parse.quote(domain)}&size=100",
+            timeout,
+        )
+        data = json.loads(body)
+        for res in data.get("results", []) or []:
+            page = res.get("page") or {}
+            c = _clean_sub(str(page.get("domain", "")), domain)
+            if c:
+                out.append(c)
+    except Exception:
+        pass
+    return "urlscan", out
+
+
+def _src_wayback(domain: str, timeout: float) -> Tuple[str, List[str]]:
+    out: List[str] = []
+    try:
+        body = _http_get(
+            f"https://web.archive.org/cdx/search/cdx?url=*.{urllib.parse.quote(domain)}/*&output=text&fl=original&collapse=urlkey&limit=400",
+            timeout,
+        )
+        pattern = re.compile(rf"https?://([a-zA-Z0-9._-]+\.{re.escape(domain)})", re.IGNORECASE)
+        for m in pattern.findall(body):
+            c = _clean_sub(m, domain)
+            if c:
+                out.append(c)
+    except Exception:
+        pass
+    return "wayback", out
+
+
+def _src_subdomaincenter(domain: str, timeout: float) -> Tuple[str, List[str]]:
+    out: List[str] = []
+    try:
+        body = _http_get(
+            f"https://api.subdomain.center/?domain={urllib.parse.quote(domain)}",
+            timeout,
+        )
+        data = json.loads(body)
+        if isinstance(data, list):
+            for item in data:
+                c = _clean_sub(str(item), domain)
+                if c:
+                    out.append(c)
+    except Exception:
+        pass
+    return "subcenter", out
+
+
+def _src_digitorus(domain: str, timeout: float) -> Tuple[str, List[str]]:
+    out: List[str] = []
+    try:
+        body = _http_get(
+            f"https://certificatedetails.com/?q=%25.{urllib.parse.quote(domain)}",
+            timeout,
+        )
+        pattern = re.compile(rf"([a-zA-Z0-9._-]+\.{re.escape(domain)})", re.IGNORECASE)
+        for m in pattern.findall(body):
+            c = _clean_sub(m, domain)
+            if c:
+                out.append(c)
+    except Exception:
+        pass
+    return "digitorus", out
+
+
 async def detect_wildcard_ip(domain: str) -> Optional[str]:
     rand = "".join(random.choices(string.ascii_lowercase + string.digits, k=14))
     return await dns_engine.resolve_ip(f"{rand}.{domain}", timeout=2.5)
@@ -164,17 +253,29 @@ async def run_subdomain_finder(
 
     ui.header(
         f"Subdomain Discovery — {domain}",
-        f"Passive (6 sources): {'ON' if passive else 'OFF'}  │  Active Brute: {'ON' if active else 'OFF'}  │  Resolve IPs: {'ON' if resolve_ips else 'OFF'}",
+        f"Passive (11 sources): {'ON' if passive else 'OFF'}  │  Active Brute: {'ON' if active else 'OFF'}  │  Resolve IPs: {'ON' if resolve_ips else 'OFF'}",
     )
 
     found: Dict[str, Tuple[str, str]] = {}
     t_start = time.monotonic()
 
-    # 1. Parallel passive discovery across 6 sources
+    # 1. Parallel passive discovery across 11 sources
     if passive:
-        ui.info("Querying 6 passive sources concurrently (crt.sh, HackerTarget, OTX, RapidDNS, Anubis, ThreatMiner)...")
+        ui.info("Querying 11 passive sources concurrently...")
         loop = asyncio.get_running_loop()
-        sources = [_src_crtsh, _src_hackertarget, _src_otx, _src_rapiddns, _src_anubis, _src_threatminer]
+        sources = [
+            _src_crtsh,
+            _src_hackertarget,
+            _src_otx,
+            _src_rapiddns,
+            _src_anubis,
+            _src_threatminer,
+            _src_certspotter,
+            _src_urlscan,
+            _src_wayback,
+            _src_subdomaincenter,
+            _src_digitorus,
+        ]
         tasks = [loop.run_in_executor(None, fn, domain, 9.0) for fn in sources]
         results = await asyncio.gather(*tasks, return_exceptions=True)
 

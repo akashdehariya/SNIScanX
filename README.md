@@ -1,8 +1,8 @@
 <div align="center">
 
-# ⚡ SNIScanX v2.0.0
+# ⚡ SNIScanX v3.0.0 — Supreme Edition
 
-**Ultra-Fast Async SNI Bug Host, Subdomain & HTTP Response Toolkit for Termux & Linux**
+**Ultra-Fast Async SNI Bug Host, 11-Source Subdomain, H2 Detector & HTTP Response Toolkit for Termux & Linux**
 
 [![Website](https://img.shields.io/badge/Website-Akash%20Dehariya-00E5FF?style=for-the-badge)](https://akashdehariya.github.io/Akash-Dehariya/)
 [![Telegram](https://img.shields.io/badge/Join%20Telegram-%40Starrrr__Link-26A5E4?style=for-the-badge&logo=telegram)](https://t.me/Starrrr_Link)
@@ -57,12 +57,18 @@ sniscanx --update
 - **Inline CIDR Expansion** — scan `104.16.0.0/24` directly!
 
 ### Discovery & Recon
-- **6-Source Passive Subdomain Finder** — `crt.sh`, `HackerTarget`, `AlienVault OTX`, `RapidDNS`, `Anubis`, `ThreatMiner` (all queried concurrently!)
+- **11-Source Passive Subdomain Finder** — `crt.sh`, `HackerTarget`, `AlienVault OTX`, `RapidDNS`, `Anubis`, `ThreatMiner`, `CertSpotter`, `URLScan`, `Wayback CDX`, `Subdomain Center`, `Digitorus` (all queried concurrently!)
 - **Active Async DNS Brute-Force** — built-in 250+ curated wordlist + custom wordlist + **Wildcard DNS detection**
+- **Cloud Subdomain Discovery** — finds subdomains specifically behind major CDNs (Cloudflare, Akamai, Fastly, CloudFront, Azure, BunnyCDN, Vercel, Netlify)
+- **H2 Detector** — bulk HTTP/2 ALPN (`h2`) capable host scanner
+- **Diagnostic Lab & 33 Payload Tester** — full HTTP/HTTPS/WS/TLS method matrix + 33 standard HTTP/WS/CDN request templates
+- **Proxy Relay Detector** — probes 12 proxy/edge ports & inspects `Via`, `X-Cache`, `Proxy-Authenticate`, `Server`
+- **Reverse IP + SSL SAN Sniffer & Multiplier Hosts** — extracts co-hosted domains directly from TLS certificates + Reverse IP APIs
+- **Browse & Scan + Quick Test** — auto-browse `.txt` files from Termux/`Download` + 10-site instant benchmark
+- **Domain Extractor** — extracts clean unique domains from pasted text or local files
 - **1-Tap Auto-Chain** — scan discovered subdomains straight through the Host/SNI scanner
 - **SSL/TLS Deep Inspector** — TLS 1.2/1.3, cipher suite, bits, ALPN, CN, Issuer, SANs, expiry days
 - **Full DNS Lookup (DoH)** — `A`, `AAAA`, `CNAME`, `NS`, `MX`, `TXT`
-- **Reverse IP Lookup** — PTR + domains hosted on the same IP
 
 ### Network & File Toolkit
 - **Async Port Scanner** — presets (`web`, `cf`, `proxy`, `tunnel`, `top`, `1-1024`) + banner grabbing
@@ -76,6 +82,24 @@ sniscanx --update
 ## 💻 CLI Quick Examples
 
 ```bash
+# Single Host Deep Probe (HTTP/80 + HTTPS/443 + TLS + ALPN + CDN + SANs)
+sniscanx single cloudflare.com
+
+# HTTP/2 (ALPN h2) bulk detector
+sniscanx h2 -f hosts.txt -p 443
+
+# Cloud/CDN subdomain discovery
+sniscanx cloud -d example.com
+
+# Diagnostic Lab (11-probe HTTP/HTTPS/WS/TLS method matrix)
+sniscanx lab example.com
+
+# Test 33 HTTP/WS/CDN request templates
+sniscanx payloads example.com -p 80
+
+# Proxy Relay detector
+sniscanx proxy example.com
+
 # Fast DirectNon302 host scan
 sniscanx scan -f hosts.txt -m non302 -p 80,443 -t 150
 
