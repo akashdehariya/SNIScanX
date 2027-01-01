@@ -44,8 +44,3 @@ make
 | `-q, --quiet` | Print only discovered subdomain names |
 | `--no-color` | Disable ANSI colors |
 | `-h, --help` | Show help |
-
-### Using the included wordlist
-```bash
-./subscan example.com -w wordlists/subdomains.txt -c 500 -p -o found.txt
-```
