@@ -1,6 +1,5 @@
+subscan
+*.o
 output/
-__pycache__/
-*.py[cod]
-.sniscanx_config.json
 *.bak
 .DS_Store
